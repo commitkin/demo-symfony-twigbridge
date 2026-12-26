@@ -1,0 +1,56 @@
+Separate local Docker control for the Twig #4910 replay
+https://github.com/commitkin/demo-twig-unwrap/pull/1
+Producer    commitkin/demo-twig-unwrap (twig/twig)
+Base        f02adc8dea4abb1d1d846e0e030e644d6d605ccd
+PR head     2c328b38ec0bab246a275ef0b17d17c66b1bfc79
+Test merge  e6533834f5deb9f8a213c8ea3fa9b989eae551be
+Consumer    commitkin/demo-symfony-twigbridge at 402833bb5a41d3984450166cfd9d997357388451
+Command     vendor/bin/phpunit --filter testThemeBlockInheritanceUsingUse Tests/Extension/FormExtensionDivLayoutTest.php
+Platform    linux/amd64, PHP 8.5.14 with intl, DOM and ZIP, Composer 2.11.4, PHPUnit 9.6.39
+Lock        Reconstructed composer.lock, 52 other packages. v3.32.1 is the lock label for both 3.29.0-DEV source snapshots.
+
+Repacked the proposed merge offline before and after applying only the unwrap() fallback from
+https://github.com/twigphp/Twig/commit/bfbe89e3a3dbef475f8813cdfa3dc4c33f86c3b5
+Patch SHA-256 ebafb64c6765a90328f93fde97dc005cd3bd7dceb5f79f1d7dbd3e04f3c024f5
+Only src/TemplateWrapper.php changed. The consumer, test, lockfile, build setup and image stayed fixed.
+The no-argument call now emits a nonfatal deprecation. The GitHub check covers the unpatched merge only.
+Selected local runner output follows with pipe prefixes removed.
+
+UNPATCHED MERGE
+COMMITKIN_PACKAGE {"artifact":"848495670bf4af7c26b28cbb4aca1f8659e3cebd6f26fc2aaf50240623cb3bdd","installed":"848495670bf4af7c26b28cbb4aca1f8659e3cebd6f26fc2aaf50240623cb3bdd","selected_version":"v3.32.1","dependencies":"84136f742b5d017b7bee04d58beea93a5cbca41bc83f6e5d0146d11ed90df868"}
+COMMITKIN_TEST_START
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.097, Memory: 16.00 MB
+
+There was 1 error:
+
+1) Symfony\Bridge\Twig\Tests\Extension\FormExtensionDivLayoutTest::testThemeBlockInheritanceUsingUse
+ArgumentCountError: Too few arguments to function Twig\TemplateWrapper::unwrap(), 0 passed in /work/Form/TwigRendererEngine.php on line 144 and exactly 1 expected
+
+/work/vendor/twig/twig/src/TemplateWrapper.php:110
+/work/Form/TwigRendererEngine.php:144
+/work/Form/TwigRendererEngine.php:87
+/work/vendor/symfony/form/AbstractRendererEngine.php:164
+/work/vendor/symfony/form/AbstractRendererEngine.php:119
+/work/vendor/symfony/form/FormRenderer.php:196
+/work/Tests/Extension/FormExtensionDivLayoutTest.php:324
+/work/Tests/Extension/FormExtensionDivLayoutTest.php:37
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["Symfony\\Bridge\\Twig\\Tests\\Extension\\FormExtensionDivLayoutTest::testThemeBlockInheritanceUsingUse Symfony\\Bridge\\Twig\\Tests\\Extension\\FormExtensionDivLayoutTest::testThemeBlockInheritanceUsingUse\nArgumentCountError: Too few arguments to function Twig\\TemplateWrapper::unwrap(), 0 passed in \/work\/Form\/TwigRendererEngine.php on line 144 and exactly 1 expected\n\n\/work\/vendor\/twig\/twig\/src\/TemplateWrapper.php:110\n\/work\/Form\/TwigRendererEngine.php:144\n\/work\/Form\/TwigRendererEngine.php:87\n\/work\/vendor\/symfony\/form\/AbstractRendererEngine.php:164\n\/work\/vendor\/symfony\/form\/AbstractRendererEngine.php:119\n\/work\/vendor\/symfony\/form\/FormRenderer.php:196\n\/work\/Tests\/Extension\/FormExtensionDivLayoutTest.php:324\n\/work\/Tests\/Extension\/FormExtensionDivLayoutTest.php:37"],"phpunit":{"assertions":0,"skipped":0}}
+
+MERGE WITH TWIG FALLBACK
+COMMITKIN_PACKAGE {"artifact":"a7fd06d72f4e4718880e21194f4a615584789bf2910f4d18a9419c465213f0b4","installed":"a7fd06d72f4e4718880e21194f4a615584789bf2910f4d18a9419c465213f0b4","selected_version":"v3.32.1","dependencies":"84136f742b5d017b7bee04d58beea93a5cbca41bc83f6e5d0146d11ed90df868"}
+COMMITKIN_TEST_START
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.097, Memory: 16.00 MB
+
+OK (1 test, 1 assertion)
+COMMITKIN_RESULTS {"passed":1,"failures":[],"phpunit":{"assertions":1,"skipped":0}}

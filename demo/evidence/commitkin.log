@@ -1,0 +1,58 @@
+Commitkin historical replay of Twig #4910 against Symfony TwigBridge before Symfony #66043
+https://github.com/commitkin/demo-twig-unwrap/pull/1
+https://github.com/commitkin/demo-twig-unwrap/pull/1/checks?check_run_id=160391845898
+App         commitkin (2043789)
+Run         01a2affd-e811-7c36-bba4-360b78889881
+Execution   01a2affd-e827-79a6-ab07-ba8b7c6001fb
+Actions     https://github.com/commitkin/demo-symfony-twigbridge/actions/runs/51878435708 (job 160391858001)
+Verdict     regression / candidate_failed, one attempt per side, no retries
+Fingerprint 0ee224186537486484bc0bdfd8d4cf71bc9cce8d47cae8d89536b7defbdae854
+Producer    commitkin/demo-twig-unwrap (twig/twig)
+Base        f02adc8dea4abb1d1d846e0e030e644d6d605ccd
+PR head     2c328b38ec0bab246a275ef0b17d17c66b1bfc79
+Test merge  e6533834f5deb9f8a213c8ea3fa9b989eae551be
+Consumer    commitkin/demo-symfony-twigbridge at 402833bb5a41d3984450166cfd9d997357388451
+Command     vendor/bin/phpunit --filter testThemeBlockInheritanceUsingUse Tests/Extension/FormExtensionDivLayoutTest.php
+Platform    linux/amd64, PHP 8.5.14 with intl, DOM and ZIP, Composer 2.11.4, PHPUnit 9.6.39
+Lock        Reconstructed composer.lock, 52 other packages. v3.32.1 is the lock label for both 3.29.0-DEV source snapshots.
+
+Selected Actions output follows with job prefixes, timestamps and runner pipe prefixes removed.
+
+BASE
+COMMITKIN_PACKAGE {"artifact":"b91a12fab0f4daf1921a9da09e6db97804f974f040b9fe2342d906fef1c17a20","installed":"b91a12fab0f4daf1921a9da09e6db97804f974f040b9fe2342d906fef1c17a20","selected_version":"v3.32.1","dependencies":"84136f742b5d017b7bee04d58beea93a5cbca41bc83f6e5d0146d11ed90df868"}
+COMMITKIN_TEST_START
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.084, Memory: 16.00 MB
+
+OK (1 test, 1 assertion)
+COMMITKIN_RESULTS {"passed":1,"failures":[]}
+
+PROPOSED MERGE
+COMMITKIN_PACKAGE {"artifact":"848495670bf4af7c26b28cbb4aca1f8659e3cebd6f26fc2aaf50240623cb3bdd","installed":"848495670bf4af7c26b28cbb4aca1f8659e3cebd6f26fc2aaf50240623cb3bdd","selected_version":"v3.32.1","dependencies":"84136f742b5d017b7bee04d58beea93a5cbca41bc83f6e5d0146d11ed90df868"}
+COMMITKIN_TEST_START
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.082, Memory: 16.00 MB
+
+There was 1 error:
+
+1) Symfony\Bridge\Twig\Tests\Extension\FormExtensionDivLayoutTest::testThemeBlockInheritanceUsingUse
+ArgumentCountError: Too few arguments to function Twig\TemplateWrapper::unwrap(), 0 passed in /work/Form/TwigRendererEngine.php on line 144 and exactly 1 expected
+
+/work/vendor/twig/twig/src/TemplateWrapper.php:110
+/work/Form/TwigRendererEngine.php:144
+/work/Form/TwigRendererEngine.php:87
+/work/vendor/symfony/form/AbstractRendererEngine.php:164
+/work/vendor/symfony/form/AbstractRendererEngine.php:119
+/work/vendor/symfony/form/FormRenderer.php:196
+/work/Tests/Extension/FormExtensionDivLayoutTest.php:324
+/work/Tests/Extension/FormExtensionDivLayoutTest.php:37
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.
+COMMITKIN_RESULTS {"passed":0,"failures":["Symfony\\Bridge\\Twig\\Tests\\Extension\\FormExtensionDivLayoutTest::testThemeBlockInheritanceUsingUse Symfony\\Bridge\\Twig\\Tests\\Extension\\FormExtensionDivLayoutTest::testThemeBlockInheritanceUsingUse\nArgumentCountError: Too few arguments to function Twig\\TemplateWrapper::unwrap(), 0 passed in \/work\/Form\/TwigRendererEngine.php on line 144 and exactly 1 expected\n\n\/work\/vendor\/twig\/twig\/src\/TemplateWrapper.php:110\n\/work\/Form\/TwigRendererEngine.php:144\n\/work\/Form\/TwigRendererEngine.php:87\n\/work\/vendor\/symfony\/form\/AbstractRendererEngine.php:164\n\/work\/vendor\/symfony\/form\/AbstractRendererEngine.php:119\n\/work\/vendor\/symfony\/form\/FormRenderer.php:196\n\/work\/Tests\/Extension\/FormExtensionDivLayoutTest.php:324\n\/work\/Tests\/Extension\/FormExtensionDivLayoutTest.php:37"]}
